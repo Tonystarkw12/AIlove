@@ -1,0 +1,10 @@
+#!/bin/bash
+command -v docker >/dev/null 2>&1 || {
+    printf '%s\n' "未安装 Docker，无法安装 AI月老。" > "${TRIM_TEMP_LOGFILE}"
+    exit 1
+}
+docker compose version >/dev/null 2>&1 || {
+    printf '%s\n' "未安装 Docker Compose 插件，无法安装 AI月老。" > "${TRIM_TEMP_LOGFILE}"
+    exit 1
+}
+exit 0

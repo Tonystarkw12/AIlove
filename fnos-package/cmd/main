@@ -1,0 +1,28 @@
+#!/bin/bash
+set -u
+
+compose() {
+    TRIM_PKGVAR="${TRIM_PKGVAR}" docker compose --env-file "${TRIM_PKGETC}/app.env" -f "${TRIM_APPDEST}/docker-compose.yml" -p ailove-realtime "$@"
+}
+
+fail() {
+    printf '%s\n' "$1" > "${TRIM_TEMP_LOGFILE}"
+    exit 1
+}
+
+case "${1:-}" in
+start)
+    compose up -d --build || fail "AI月老启动失败，请检查 Docker 服务和应用日志。"
+    ;;
+stop)
+    compose down || fail "AI月老停止失败，请检查 Docker 服务。"
+    ;;
+status)
+    container_id="$(compose ps -q frontend 2>/dev/null)"
+    [ -n "$container_id" ] && [ "$(docker inspect -f '{{.State.Running}}' "$container_id" 2>/dev/null)" = true ] && exit 0
+    exit 3
+    ;;
+*)
+    exit 1
+    ;;
+esac

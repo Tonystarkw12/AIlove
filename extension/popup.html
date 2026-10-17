@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 姻缘坊</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(to bottom, #1a3a5c, #0d1f33);
+      color: #e8eef5;
+      min-height: 200px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px 10px;
+    }
+    .header .logo { font-size: 22px; }
+    .header .title { font-size: 16px; font-weight: 600; }
+    .header .spacer { flex: 1; }
+    .icon-btn {
+      background: none; border: none; color: #9db8d0; cursor: pointer;
+      font-size: 14px; padding: 4px 6px; border-radius: 6px;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+    .section { padding: 0 16px 16px; }
+    .card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* login form */
+    .field { margin-bottom: 10px; }
+    .field input {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(0,0,0,.25); color: #e8eef5; font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: #4a9eff; }
+    .btn {
+      width: 100%; padding: 10px; border: none; border-radius: 8px;
+      background: linear-gradient(135deg, #2d7dd2, #1a5aa8);
+      color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .btn.secondary { background: rgba(255,255,255,.1); }
+    .error {
+      background: rgba(220,60,60,.15); border: 1px solid rgba(220,60,60,.4);
+      color: #ff9d9d; border-radius: 8px; padding: 8px 10px;
+      font-size: 13px; margin-bottom: 10px; display: none;
+    }
+
+    /* user info */
+    .user-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      background: #16324e; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+    .user-name { font-size: 16px; font-weight: 600; }
+    .user-email { font-size: 12px; color: #9db8d0; word-break: break-all; }
+    .vip-badge {
+      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 10px;
+      font-size: 11px; background: linear-gradient(135deg, #d4af37, #b8860b); color: #1a1a1a;
+      font-weight: 700; vertical-align: 2px;
+    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat {
+      background: rgba(0,0,0,.22); border-radius: 10px; padding: 9px 6px;
+      text-align: center;
+    }
+    .stat .num { font-size: 18px; font-weight: 700; color: #7ec8ff; }
+    .stat .label { font-size: 11px; color: #9db8d0; margin-top: 2px; }
+    .meta {
+      margin-top: 10px; font-size: 12px; color: #b7c9da; line-height: 1.8;
+    }
+    .meta b { color: #e8eef5; font-weight: 600; }
+    .progress-wrap { margin-top: 10px; }
+    .progress-label {
+      display: flex; justify-content: space-between; font-size: 11px; color: #9db8d0; margin-bottom: 4px;
+    }
+    .progress {
+      height: 6px; border-radius: 3px; background: rgba(0,0,0,.3); overflow: hidden;
+    }
+    .progress > div {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #2d7dd2, #7ec8ff);
+    }
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    .loading {
+      display: flex; align-items: center; justify-content: center;
+      padding: 40px 0; font-size: 28px;
+    }
+    .loading.pulse { animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+    .hint { font-size: 12px; color: #9db8d0; text-align: center; margin-top: 10px; }
+    .hint a { color: #7ec8ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">🦞</span>
+    <span class="title">AI 姻缘坊</span>
+    <span class="spacer"></span>
+    <button id="refresh-btn" class="icon-btn" title="刷新" style="display:none">⟳</button>
+    <button id="logout-btn" class="icon-btn" title="退出登录" style="display:none">⏻</button>
+  </div>
+
+  <div class="section">
+    <div id="error-box" class="error"></div>
+
+    <!-- login view -->
+    <div id="login-view" style="display:none">
+      <div class="card">
+        <div class="field">
+          <input id="email" type="email" placeholder="邮箱" autocomplete="username" />
+        </div>
+        <div class="field">
+          <input id="password" type="password" placeholder="密码" autocomplete="current-password" />
+        </div>
+        <button id="login-btn" class="btn">登录</button>
+        <div class="hint">没有账号？<a href="https://loveai.201014.xyz/register" target="_blank">去网页版注册</a></div>
+      </div>
+    </div>
+
+    <!-- loading view -->
+    <div id="loading-view" class="loading pulse" style="display:none">🦞</div>
+
+    <!-- info view -->
+    <div id="info-view" style="display:none"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

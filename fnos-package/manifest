@@ -1,0 +1,15 @@
+appname=com.ailove.realtime
+version=1.0.0
+display_name=AI月老
+desc=AI 驱动的实时社交匹配与聊天应用
+platform=x86
+source=thirdparty
+maintainer=tony
+distributor=tony
+service_port=8085
+checkport=true
+os_min_version=0.9.0
+desktop_uidir=ui
+desktop_applaunchname=com.ailove.realtime.main
+ctl_stop=true
+changelog=首次发布

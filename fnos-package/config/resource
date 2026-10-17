@@ -1,0 +1,6 @@
+{
+  "docker-project": {
+    "compose-file": "docker-compose.yml",
+    "project-name": "ailove-realtime"
+  }
+}

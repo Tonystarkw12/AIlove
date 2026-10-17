@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "AI 姻缘坊",
+  "description": "登录后快速查看你的 AI 姻缘坊个人信息：积分、等级、VIP、精灵球、每日匹配等，并一键进入网页版。",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://loveai.201014.xyz/*"
+  ],
+  "action": {
+    "default_title": "AI 姻缘坊",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://loveai.201014.xyz/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
