@@ -287,3 +287,23 @@ deepwiki.json
 
 # Docker compose (local deployment)
 docker-compose-nginx.yml
+
+# extension packaging
+*.pem
+extension.crx
+
+# Local code-intelligence / search index caches
+.tgrep/
+.zvec-grep/
+
+# Local agent tooling state (machine-specific config)
+.agents/
+.codex/
+
+# Build metadata
+*.tsbuildinfo
+
+# Any .env variant (staging/dev/test), keep committed examples
+.env*
+!.env.example
+!*.env.example
