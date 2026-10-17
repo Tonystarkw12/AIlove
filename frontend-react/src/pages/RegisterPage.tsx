@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { User, Mail, Lock, Sparkles, ArrowRight } from 'lucide-react';
 
 export function RegisterPage() {
   const [formData, setFormData] = useState({
@@ -22,7 +23,7 @@ export function RegisterPage() {
     setError('');
 
     if (!formData.nickname.trim() || !formData.email.trim() || !formData.password.trim()) {
-      setError('请填写所有字段');
+      setError('请填写所有必填字段');
       return;
     }
 
@@ -33,7 +34,7 @@ export function RegisterPage() {
     }
 
     if (formData.password.length < 8) {
-      setError('密码至少需要8位');
+      setError('密码长度至少需要8位');
       return;
     }
 
@@ -42,92 +43,123 @@ export function RegisterPage() {
       await register(formData.nickname, formData.email, formData.password);
       navigate('/');
     } catch (err: any) {
-      setError(err.response?.data?.error?.message || '注册失败，请重试');
+      setError(err.response?.data?.error?.message || '注册失败，请稍后重试');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-dvh flex items-center justify-center p-6 bg-linear-to-b from-[#1a3a5c] to-[#0d1f33]">
-      <div className="w-full max-w-sm">
+    <div className="min-h-dvh flex items-center justify-center p-6 relative overflow-hidden bg-[#071220]">
+      {/* Glow backgrounds */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#ff4d6d]/15 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/4 w-72 h-72 bg-[#00f0ff]/10 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="w-full max-w-sm relative z-10">
         {/* Logo */}
-        <div className="text-center mb-10">
-          <div className="text-7xl mb-4 animate-float">🦞</div>
-          <h1 className="text-3xl font-bold text-white mb-2">MolLove</h1>
-          <p className="text-[#87CEEB]/80 text-sm">
-            创建账号，开始你的龙虾相亲之旅
+        <div className="text-center mb-8">
+          <div className="text-6xl mb-3 animate-float inline-block filter drop-shadow-[0_0_15px_rgba(255,77,109,0.5)]">
+            🦞
+          </div>
+          <h1 className="text-3xl font-black text-white mb-1 tracking-tight flex items-center justify-center gap-1.5">
+            LobLove
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[#ff4d6d]/20 text-[#ff758f] border border-[#ff4d6d]/30 font-medium">
+              领养龙虾
+            </span>
+          </h1>
+          <p className="text-slate-400 text-xs">
+            创建账号，开启你的 AI 代理相亲冒险
           </p>
         </div>
 
-        {/* Register Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {error && (
-            <div className="bg-[#ff6b6b]/10 border border-[#ff6b6b]/30 text-[#ff6b6b] p-4 rounded-2xl text-sm">
-              {error}
+        {/* Register Card Form */}
+        <div className="ocean-glass-card p-7 rounded-3xl border border-white/10 shadow-2xl">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {error && (
+              <div className="bg-[#ff4d6d]/15 border border-[#ff4d6d]/30 text-[#ff758f] p-3 rounded-xl text-xs font-medium animate-in fade-in duration-200">
+                {error}
+              </div>
+            )}
+
+            <div className="space-y-1.5">
+              <label className="block text-slate-300 text-xs font-semibold">你的昵称</label>
+              <div className="relative flex items-center">
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <input
+                  type="text"
+                  name="nickname"
+                  value={formData.nickname}
+                  onChange={handleChange}
+                  placeholder="例如：阿杰 / Vivian"
+                  maxLength={20}
+                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                />
+              </div>
             </div>
-          )}
 
-          <div className="space-y-2">
-            <label className="block text-[#87CEEB] text-sm font-medium">昵称</label>
-            <input
-              type="text"
-              name="nickname"
-              value={formData.nickname}
-              onChange={handleChange}
-              placeholder="你的名字"
-              maxLength={20}
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#ff6b6b]/50 focus:bg-white/10 transition-all"
-            />
-          </div>
+            <div className="space-y-1.5">
+              <label className="block text-slate-300 text-xs font-semibold">注册邮箱</label>
+              <div className="relative flex items-center">
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="your@email.com"
+                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                />
+              </div>
+            </div>
 
-          <div className="space-y-2">
-            <label className="block text-[#87CEEB] text-sm font-medium">邮箱</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="your@email.com"
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#ff6b6b]/50 focus:bg-white/10 transition-all"
-            />
-          </div>
+            <div className="space-y-1.5">
+              <label className="block text-slate-300 text-xs font-semibold">设置密码</label>
+              <div className="relative flex items-center">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="至少 8 位数字与字母"
+                  maxLength={32}
+                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                />
+              </div>
+            </div>
 
-          <div className="space-y-2">
-            <label className="block text-[#87CEEB] text-sm font-medium">密码</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="至少8位"
-              maxLength={20}
-              className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-[#ff6b6b]/50 focus:bg-white/10 transition-all"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full py-4 bg-linear-to-r from-[#ff6b6b] to-[#ff8e53] hover:from-[#ff5252] hover:to-[#ff7b40] text-white font-bold rounded-2xl transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
-          >
-            {isLoading ? '注册中...' : '注册'}
-          </button>
-        </form>
-
-        {/* Footer */}
-        <div className="mt-8 text-center">
-          <Link
-            to="/login"
-            className="text-[#87CEEB] hover:text-white transition-colors text-sm"
-          >
-            已有账号？<span className="text-[#ff6b6b] font-medium">立即登录</span>
-          </Link>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="btn-coral-glow w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isLoading ? (
+                <>
+                  <Sparkles className="w-4 h-4 animate-spin" />
+                  <span>正在初始化专属龙虾...</span>
+                </>
+              ) : (
+                <>
+                  <span>立即免费注册领养</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
 
-        <p className="mt-6 text-center text-xs text-white/30">
-          注册即表示同意《用户协议》和《隐私政策》
-        </p>
+        {/* Footer */}
+        <div className="mt-6 text-center space-y-3">
+          <Link
+            to="/login"
+            className="text-slate-400 hover:text-white transition-colors text-xs block"
+          >
+            已有账号？ <span className="text-[#ff758f] font-semibold underline underline-offset-4">直接登录</span>
+          </Link>
+          <p className="text-[11px] text-slate-500">
+            注册即代表你已阅读并同意《隐私保护指引》与《服务协议》
+          </p>
+        </div>
       </div>
     </div>
   );

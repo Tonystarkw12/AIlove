@@ -1,21 +1,66 @@
 @import "tailwindcss";
 
-/* MolLove Ocean Theme */
+/* MolLove Ocean & Cyber Coral Theme */
 :root {
-  --ocean-deep: #0d1f33;
-  --ocean-mid: #1a3a5c;
-  --coral: #ff6b6b;
-  --teal: #4ECDC4;
-  --warm-yellow: #FFD93D;
-  --light-blue: #87CEEB;
+  --ocean-deep: #071220;
+  --ocean-mid: #0f243d;
+  --ocean-surface: rgba(15, 36, 61, 0.7);
+  --coral: #ff4d6d;
+  --coral-light: #ff758f;
+  --coral-glow: rgba(255, 77, 109, 0.35);
+  --teal: #00f0ff;
+  --teal-glow: rgba(0, 240, 255, 0.25);
+  --warm-yellow: #ffd93d;
+  --light-blue: #87ceeb;
 }
 
 body {
   font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background: linear-gradient(180deg, #1a3a5c 0%, #0d1f33 100%);
+  background: radial-gradient(circle at 50% 0%, #173860 0%, #081220 100%);
   min-height: 100dvh;
   margin: 0;
   color: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism & High-end Cards */
+.ocean-glass-card {
+  background: rgba(15, 36, 61, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.ocean-glass-interactive {
+  background: rgba(15, 36, 61, 0.6);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ocean-glass-interactive:hover {
+  border-color: rgba(255, 77, 109, 0.4);
+  box-shadow: 0 12px 35px -8px rgba(255, 77, 109, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Neon buttons */
+.btn-coral-glow {
+  background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-coral-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(255, 77, 109, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-coral-glow:active {
+  transform: translateY(0);
 }
 
 /* Smooth scrolling */
@@ -44,14 +89,20 @@ html {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(255, 107, 107, 0.6); }
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(255, 77, 109, 0.65);
+    opacity: 1;
+  }
 }
 
 .animate-float {
-  animation: float 3s ease-in-out infinite;
+  animation: float 3.5s ease-in-out infinite;
 }
 
 .animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 2.5s ease-in-out infinite;
 }
