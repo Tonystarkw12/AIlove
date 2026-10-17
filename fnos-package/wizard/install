@@ -1,0 +1,40 @@
+[
+  {
+    "stepTitle": "应用配置",
+    "items": [
+      {
+        "type": "password",
+        "field": "wizard_jwt_secret",
+        "label": "JWT 密钥",
+        "rules": [
+          { "required": true, "message": "请输入 JWT 密钥" },
+          { "min": 32, "message": "JWT 密钥至少 32 位" }
+        ]
+      },
+      {
+        "type": "password",
+        "field": "wizard_postgres_password",
+        "label": "数据库密码",
+        "rules": [
+          { "required": true, "message": "请输入数据库密码" },
+          { "min": 12, "message": "数据库密码至少 12 位" }
+        ]
+      },
+      {
+        "type": "password",
+        "field": "wizard_openai_api_key",
+        "label": "OpenAI API Key（可选）"
+      },
+      {
+        "type": "text",
+        "field": "wizard_openai_base_url",
+        "label": "OpenAI API 地址（可选）"
+      },
+      {
+        "type": "text",
+        "field": "wizard_openai_model",
+        "label": "OpenAI 模型（可选）"
+      }
+    ]
+  }
+]

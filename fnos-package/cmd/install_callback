@@ -1,0 +1,18 @@
+#!/bin/bash
+set -u
+
+mkdir -p "${TRIM_PKGETC}" "${TRIM_PKGVAR}/postgres-data" "${TRIM_PKGVAR}/uploads" || exit 1
+umask 077
+{
+    printf 'POSTGRES_PASSWORD=%s\n' "${wizard_postgres_password}"
+    printf 'TRIM_PKGVAR=%s\n' "${TRIM_PKGVAR}"
+} > "${TRIM_PKGETC}/app.env"
+{
+    printf 'NODE_ENV=production\n'
+    printf 'JWT_SECRET=%s\n' "${wizard_jwt_secret}"
+    printf 'OPENAI_API_KEY=%s\n' "${wizard_openai_api_key:-}"
+    printf 'OPENAI_BASE_URL=%s\n' "${wizard_openai_base_url:-}"
+    printf 'OPENAI_MODEL=%s\n' "${wizard_openai_model:-}"
+} > "${TRIM_APPDEST}/.env"
+chmod 600 "${TRIM_PKGETC}/app.env" "${TRIM_APPDEST}/.env"
+exit 0
