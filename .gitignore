@@ -286,3 +286,21 @@ docker-compose-nginx.yml
 .claude/
 .codegraph
 
+# AI agent tool state
+.agents/
+.amazonq/
+.zread/
+.kiro/
+.serena/
+.codex/
+.vscode/
+.vs/
+
+# root-level test/session artifacts (screenshots, eval dumps)
+/[0-9][0-9][0-9]-*
+/lobster-*
+/registration-page-tested
+
+# timestamped backups
+*.bak.*
+

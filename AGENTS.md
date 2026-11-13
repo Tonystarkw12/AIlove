@@ -105,9 +105,9 @@ Fall back to Grep/Glob/Read **only** when the graph doesn't cover what you need.
 
 This repository is indexed by Repowise. Use the Repowise MCP tools for codebase orientation, discovery, implementation context, modification risk, design rationale, and cleanup planning. MCP data reflects the last index run; verify against source files before editing.
 
-Last indexed: 2026-07-19 (commit 0573a473). Confidence: 100%.
+Last indexed: 2026-07-24 (commit 1e9b2248). Confidence: 100%.
 ### Architecture
-I detect documentation-generation intent: high-level onboarding overview, Markdown-only, caveman format. I’m mapping verified entry points and architecture, then I’ll return the requested page only. AIlove consumes user accounts, profiles, preferences, location, subscriptions, and consent decisions; React clients call Express APIs, PostgreSQL/Redis/LLM-backed matching and Lobster-agent workflows transform data into scored recommendations, agent chats, consent-gated introductions, encrypted WeChat exchange, and WebSocket updates. frontend-react/src/main.tsx -> App.tsx -> protected route -> Axios services/api.ts -> /api/*.
+repo ingests source files & configuration manifests -> traverses ASTs & resolves dependency graphs -> synthesizes dependency maps & health metrics -> outputs paginated wiki docs & MCP-indexed codebase graphs.
 ### Entry Points
 - `backend/server.js`
 - `frontend-react/src/App.tsx`
@@ -117,8 +117,11 @@ I detect documentation-generation intent: high-level onboarding overview, Markdo
 ### Risk Hotspots
 | File | Churn | 90d Commits | Owner |
 |------|-------|-------------|-------|
-| `backend/services/lobsterOrchestrator.js` | 99.6th percentile | 3 | tony |
-| `backend/routes/openclaw.js` | 98.8th percentile | 3 | tony |
+| `frontend-react/src/pages/LobsterPage.tsx` | 99.9th percentile | 4 | tony |
+| `backend/services/lobsterOrchestrator.js` | 99.5th percentile | 3 | tony |
+| `frontend-react/src/pages/ChatPage.tsx` | 99.1th percentile | 3 | tony |
+| `backend/routes/openclaw.js` | 98.7th percentile | 3 | tony |
+| `frontend-react/src/pages/SubscriptionPage.tsx` | 98.4th percentile | 4 | tony |
 
 ### Repowise MCP Workflow
 
