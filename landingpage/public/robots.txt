@@ -1,23 +1,29 @@
-# MolLove 龙虾相亲 - AI 替你相亲交友平台
+# LobLove / MolLove 龙虾相亲 - AI 替你相亲交友平台
 # https://loveai.201014.xyz/
 
 User-agent: *
 Allow: /
 
-# AI Crawlers
+# AI Crawlers & LLM Search Agents
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 # Sitemap

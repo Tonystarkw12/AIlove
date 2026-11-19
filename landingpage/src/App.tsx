@@ -1,6 +1,7 @@
 import { ParticleBackground } from './components/react-bits/ParticleBackground'
 import { Navbar } from './components/sections/Navbar'
 import { Hero } from './components/sections/Hero'
+import { VideoSection } from './components/sections/VideoSection'
 import { LobsterSimulator } from './components/sections/LobsterSimulator'
 import { Features } from './components/sections/Features'
 import { HowItWorks } from './components/sections/HowItWorks'
@@ -21,6 +22,7 @@ function App() {
       {/* Main Content Sections */}
       <main className="relative z-10">
         <Hero />
+        <VideoSection />
         <LobsterSimulator />
         <Features />
         <HowItWorks />
