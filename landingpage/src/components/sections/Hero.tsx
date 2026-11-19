@@ -93,10 +93,17 @@ export function Hero() {
           </div>
 
           <a
-            href="#simulator"
-            className="cyber-btn-secondary py-4 px-8 text-base sm:text-lg inline-flex items-center gap-2.5"
+            href="#video"
+            className="cyber-btn-secondary py-4 px-7 text-base sm:text-lg inline-flex items-center gap-2.5"
           >
-            <span>👀 现场看龙虾如何相亲</span>
+            <span>📺 观看宣传片</span>
+          </a>
+
+          <a
+            href="#simulator"
+            className="text-slate-400 hover:text-white py-3 px-5 text-sm sm:text-base inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>👀 相亲实况</span>
           </a>
         </div>
 

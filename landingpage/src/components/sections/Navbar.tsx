@@ -43,7 +43,11 @@ export function Navbar() {
           </a>
 
           {/* Nav Links */}
-          <div className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+            <a href="#video" className="hover:text-[#00f0ff] transition-colors flex items-center gap-1 text-cyan-300">
+              <span>🎬</span>
+              <span>宣传片</span>
+            </a>
             <a href="#simulator" className="hover:text-[#ff5e7e] transition-colors">
               相亲实况模拟
             </a>
@@ -92,6 +96,14 @@ export function Navbar() {
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
           <div className="md:hidden mt-2 p-5 rounded-2xl bg-[#0a1324]/95 backdrop-blur-2xl border border-white/10 shadow-2xl flex flex-col gap-4 text-center">
+            <a
+              href="#video"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2 text-cyan-300 hover:text-[#00f0ff] font-bold flex items-center justify-center gap-1.5"
+            >
+              <span>🎬</span>
+              <span>观看宣传视频</span>
+            </a>
             <a
               href="#simulator"
               onClick={() => setMobileMenuOpen(false)}
