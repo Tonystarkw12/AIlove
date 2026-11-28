@@ -1,5 +1,5 @@
 const express = require('express');
-const { pool } = require('../server');
+const pool = require('../db'); // server.js no longer exports pool — import from db.js like other routes
 const authenticateToken = require('../middleware/authenticateToken');
 const { v4: uuidv4 } = require('uuid');
 
