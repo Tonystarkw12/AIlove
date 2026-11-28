@@ -38,6 +38,19 @@ router.get('/pending', authenticate, async (req, res) => {
     }
 });
 
+// Determine which owner side ('a' | 'b') the requesting user is, or null
+function getOwnerSide(consentRow, userId) {
+    if (consentRow.owner_a_id === userId) return 'a';
+    if (consentRow.owner_b_id === userId) return 'b';
+    return null;
+}
+
+// Fetch a consent row or null
+async function getConsent(consentId) {
+    const consent = await pool.query(`SELECT * FROM consents WHERE consent_id = $1`, [consentId]);
+    return consent.rows[0] || null;
+}
+
 // POST /api/consents/:consentId/respond - Respond to consent request
 router.post('/:consentId/respond', authenticate, async (req, res) => {
     try {
@@ -46,30 +59,20 @@ router.post('/:consentId/respond', authenticate, async (req, res) => {
             return res.status(400).json({ error: 'Response must be "approved" or "declined"' });
         }
 
-        const consent = await pool.query(`SELECT * FROM consents WHERE consent_id = $1`, [req.params.consentId]);
-        if (consent.rows.length === 0) return res.status(404).json({ error: 'Consent not found' });
+        const consent = await getConsent(req.params.consentId);
+        if (!consent) return res.status(404).json({ error: 'Consent not found' });
 
-        const c = consent.rows[0];
-        const isOwnerA = c.owner_a_id === req.userId;
+        const side = getOwnerSide(consent, req.userId);
 
-        const consentAt = new Date();
-        if (isOwnerA) {
-            await pool.query(`
-                UPDATE consents SET owner_a_wechat_consent = $1, owner_a_consent_at = $2
-                WHERE consent_id = $3
-            `, [response === 'approved', consentAt, req.params.consentId]);
-        } else {
-            await pool.query(`
-                UPDATE consents SET owner_b_wechat_consent = $1, owner_b_consent_at = $2
-                WHERE consent_id = $3
-            `, [response === 'approved', consentAt, req.params.consentId]);
-        }
+        await pool.query(`
+            UPDATE consents SET owner_${side}_wechat_consent = $1, owner_${side}_consent_at = $2
+            WHERE consent_id = $3
+        `, [response === 'approved', new Date(), req.params.consentId]);
 
         // If both approved, facilitate introduction
         if (response === 'approved') {
-            const updated = await pool.query(`SELECT * FROM consents WHERE consent_id = $1`, [req.params.consentId]);
-            const u = updated.rows[0];
-            if (u.owner_a_wechat_consent && u.owner_b_wechat_consent && !u.wechat_exchanged) {
+            const updated = await getConsent(req.params.consentId);
+            if (updated.owner_a_wechat_consent && updated.owner_b_wechat_consent && !updated.wechat_exchanged) {
                 const intro = await lobsterOrchestrator.facilitateIntroduction(req.params.consentId);
                 return res.json({ consented: true, introduction: intro });
             }
@@ -85,24 +88,15 @@ router.post('/:consentId/respond', authenticate, async (req, res) => {
 // POST /api/consents/:consentId/revoke - Revoke consent
 router.post('/:consentId/revoke', authenticate, async (req, res) => {
     try {
-        const consent = await pool.query(`SELECT * FROM consents WHERE consent_id = $1`, [req.params.consentId]);
-        if (consent.rows.length === 0) return res.status(404).json({ error: 'Consent not found' });
+        const consent = await getConsent(req.params.consentId);
+        if (!consent) return res.status(404).json({ error: 'Consent not found' });
 
-        const c = consent.rows[0];
-        const isOwnerA = c.owner_a_id === req.userId;
-        const revokedAt = new Date();
+        const side = getOwnerSide(consent, req.userId);
 
-        if (isOwnerA) {
-            await pool.query(`
-                UPDATE consents SET owner_a_revoked = TRUE, owner_a_revoked_at = $1
-                WHERE consent_id = $2
-            `, [revokedAt, req.params.consentId]);
-        } else {
-            await pool.query(`
-                UPDATE consents SET owner_b_revoked = TRUE, owner_b_revoked_at = $1
-                WHERE consent_id = $2
-            `, [revokedAt, req.params.consentId]);
-        }
+        await pool.query(`
+            UPDATE consents SET owner_${side}_revoked = TRUE, owner_${side}_revoked_at = $1
+            WHERE consent_id = $2
+        `, [new Date(), req.params.consentId]);
 
         res.json({ revoked: true });
     } catch (err) {

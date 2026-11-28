@@ -77,15 +77,60 @@ router.get('/me/profile', authenticateToken, async (req, res) => {
     }
 });
 
-// PUT /api/users/me/profile - Update own profile
-router.put('/me/profile', authenticateToken, async (req, res) => {
-    const userId = req.user.userId;
+/**
+ * Build the SET clause + params for a profile update from the request body.
+ * Column name comes from the fixed mapping below, never from user input.
+ */
+function buildProfileUpdate(body) {
     const {
         nickname, gender, birth_date, height, weight, occupation,
         salary, orientation, bio,
         location_geohash, location_latitude, location_longitude,
         preferred_age_min, preferred_age_max, preferred_gender,
         tags, values_description, q_and_a
+    } = body;
+
+    const updateFields = [];
+    const queryParams = [];
+    let paramIndex = 1;
+
+    const addField = (field, value) => {
+        if (value !== undefined) {
+            updateFields.push(`${field} = $${paramIndex++}`);
+            queryParams.push(value);
+        }
+    };
+
+    addField('nickname', nickname);
+    addField('gender', gender);
+    addField('birth_date', birth_date);
+    addField('height_cm', height);
+    addField('weight_kg', weight);
+    addField('occupation', occupation);
+    addField('salary_range', salary);
+    addField('orientation', orientation);
+    addField('bio', bio);
+    addField('location_geohash', location_geohash);
+    addField('location_latitude', location_latitude);
+    addField('location_longitude', location_longitude);
+    addField('preferred_age_min', preferred_age_min);
+    addField('preferred_age_max', preferred_age_max);
+    addField('preferred_gender', preferred_gender);
+    addField('tags', tags);
+    addField('values_description', values_description);
+    if (q_and_a !== undefined) {
+        updateFields.push(`q_and_a = $${paramIndex++}`);
+        queryParams.push(JSON.stringify(q_and_a));
+    }
+
+    return { updateFields, queryParams };
+}
+
+// PUT /api/users/me/profile - Update own profile
+router.put('/me/profile', authenticateToken, async (req, res) => {
+    const userId = req.user.userId;
+    const {
+        nickname, birth_date, tags, q_and_a
     } = req.body;
 
     if (birth_date && !/^\d{4}-\d{2}-\d{2}$/.test(birth_date)) {
@@ -109,39 +154,7 @@ router.put('/me/profile', authenticateToken, async (req, res) => {
             }
         }
 
-        const updateFields = [];
-        const queryParams = [];
-        let paramIndex = 1;
-
-        const addField = (field, value) => {
-            if (value !== undefined) {
-                updateFields.push(`${field} = $${paramIndex++}`);
-                queryParams.push(value);
-            }
-        };
-
-        addField('nickname', nickname);
-        addField('gender', gender);
-        addField('birth_date', birth_date);
-        addField('height_cm', height);
-        addField('weight_kg', weight);
-        addField('occupation', occupation);
-        addField('salary_range', salary);
-        addField('orientation', orientation);
-        addField('bio', bio);
-        addField('location_geohash', location_geohash);
-        addField('location_latitude', location_latitude);
-        addField('location_longitude', location_longitude);
-        addField('preferred_age_min', preferred_age_min);
-        addField('preferred_age_max', preferred_age_max);
-        addField('preferred_gender', preferred_gender);
-        addField('tags', tags);
-        addField('values_description', values_description);
-        if (q_and_a !== undefined) {
-            updateFields.push(`q_and_a = $${paramIndex++}`);
-            queryParams.push(JSON.stringify(q_and_a));
-        }
-
+        const { updateFields, queryParams } = buildProfileUpdate(req.body);
 
         if (updateFields.length === 0) {
             return res.status(400).json({ error: { code: "INVALID_INPUT", message: "No fields provided for update." } });
@@ -150,7 +163,7 @@ router.put('/me/profile', authenticateToken, async (req, res) => {
         updateFields.push(`updated_at = NOW()`);
         const updateQuery = `
             UPDATE users SET ${updateFields.join(', ')}
-            WHERE user_id = $${paramIndex}
+            WHERE user_id = $${queryParams.length + 1}
             RETURNING user_id, nickname, email, gender, 
                       TO_CHAR(birth_date, 'YYYY-MM-DD') as birth_date, 
                       height_cm, weight_kg, occupation, salary_range, 

@@ -8,19 +8,51 @@ const subscriptionService = require('../services/subscriptionService');
 
 const router = express.Router();
 
+/**
+ * Validate registration input; returns an error payload or null when valid
+ */
+function validateRegistrationInput({ nickname, email, password }) {
+    if (!nickname || !email || !password) {
+        return { code: "INVALID_INPUT", message: "Nickname, email, and password are required." };
+    }
+    if (password.length < 8) {
+        return { code: "INVALID_INPUT", message: "Password must be at least 8 characters long." };
+    }
+    // Basic email validation
+    if (!/\S+@\S+\.\S+/.test(email)) {
+        return { code: "INVALID_INPUT", message: "Invalid email format." };
+    }
+    return null;
+}
+
+/**
+ * Auto-create a lobster (agent) with empty preferences for a new user.
+ * Throws on DB failure — callers treat this as non-fatal.
+ */
+async function createLobsterForUser(userId) {
+    const lobsterToken = crypto.randomBytes(32).toString('hex');
+    const lobsterName = `龙虾${Math.floor(Math.random() * 9000 + 1000)}`;
+
+    const lobsterResult = await pool.query(`
+        INSERT INTO lobsters (owner_id, name, conversation_style, avatar_url, lobster_token)
+        VALUES ($1, $2, $3, $4, $5)
+        RETURNING lobster_id
+    `, [userId, lobsterName, 'friendly', 'friendly', lobsterToken]);
+
+    // Create empty preferences
+    await pool.query(`
+        INSERT INTO lobster_preferences (lobster_id)
+        VALUES ($1)
+    `, [lobsterResult.rows[0].lobster_id]);
+}
+
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
     const { nickname, email, password } = req.body;
 
-    if (!nickname || !email || !password) {
-        return res.status(400).json({ error: { code: "INVALID_INPUT", message: "Nickname, email, and password are required." } });
-    }
-    if (password.length < 8) {
-        return res.status(400).json({ error: { code: "INVALID_INPUT", message: "Password must be at least 8 characters long." } });
-    }
-    // Basic email validation
-    if (!/\S+@\S+\.\S+/.test(email)) {
-        return res.status(400).json({ error: { code: "INVALID_INPUT", message: "Invalid email format." } });
+    const validationError = validateRegistrationInput(req.body);
+    if (validationError) {
+        return res.status(400).json({ error: validationError });
     }
 
     try {
@@ -61,20 +93,7 @@ router.post('/register', async (req, res) => {
 
         // Auto-create lobster for the new user
         try {
-            const lobsterToken = crypto.randomBytes(32).toString('hex');
-            const lobsterName = `龙虾${Math.floor(Math.random() * 9000 + 1000)}`;
-
-            const lobsterResult = await pool.query(`
-                INSERT INTO lobsters (owner_id, name, conversation_style, avatar_url, lobster_token)
-                VALUES ($1, $2, $3, $4, $5)
-                RETURNING lobster_id
-            `, [userId, lobsterName, 'friendly', 'friendly', lobsterToken]);
-
-            // Create empty preferences
-            await pool.query(`
-                INSERT INTO lobster_preferences (lobster_id)
-                VALUES ($1)
-            `, [lobsterResult.rows[0].lobster_id]);
+            await createLobsterForUser(userId);
         } catch (lobsterErr) {
             console.error('Failed to create lobster:', lobsterErr.message);
             // Non-fatal
