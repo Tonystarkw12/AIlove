@@ -1,0 +1,40 @@
+# CI: ailove-realtime (Node backend + React frontend)
+# main: backend only (frontend-react 仅存在于 feature 分支)
+# 其他分支: backend + frontend
+main:
+  push:
+    - name: backend
+      runner:
+        cpus: 8
+      docker:
+        image: node:22
+      stages:
+        - name: install
+          script: cd backend && npm ci --registry=https://mirrors.cloud.tencent.com/npm/
+        - name: syntax check
+          script: cd backend && node --check server.js
+
+$:
+  push:
+    - name: backend
+      runner:
+        cpus: 8
+      docker:
+        image: node:22
+      stages:
+        - name: install
+          script: cd backend && npm ci --registry=https://mirrors.cloud.tencent.com/npm/
+        - name: syntax check
+          script: cd backend && node --check server.js
+
+    - name: frontend-react
+      runner:
+        cpus: 8
+      docker:
+        image: node:22
+      stages:
+        # package-lock.json 被 .gitignore，无法 npm ci
+        - name: install
+          script: cd frontend-react && npm install --registry=https://mirrors.cloud.tencent.com/npm/
+        - name: build
+          script: cd frontend-react && npm run build
