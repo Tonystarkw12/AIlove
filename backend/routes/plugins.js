@@ -19,8 +19,8 @@ function requireAdmin(req, res, next) {
     next();
 }
 
-// Public shape of a plugin row (never exposes secrets or hashes)
-function publicPlugin(row, { includeSecret = false } = {}) {
+// Public shape of a plugin row (never exposes secret hashes)
+function publicPlugin(row, { plainSecret } = {}) {
     const base = {
         plugin_id: row.plugin_id,
         slug: row.slug,
@@ -36,7 +36,7 @@ function publicPlugin(row, { includeSecret = false } = {}) {
         review_note: row.review_note,
         created_at: row.created_at
     };
-    if (includeSecret) base.client_secret = row._plain_secret;
+    if (plainSecret) base.client_secret = plainSecret;
     return base;
 }
 
@@ -90,7 +90,7 @@ router.post('/', authenticateToken, async (req, res) => {
             redirect_uris, data_scopes || ['data:push'], clientId, tokenService.sha256(clientSecret)]);
 
         // client_secret is shown exactly once — only the sha256 hash is stored
-        res.status(201).json({ plugin: publicPlugin(result.rows[0], { includeSecret: true }) });
+        res.status(201).json({ plugin: publicPlugin(result.rows[0], { plainSecret: clientSecret }) });
     } catch (err) {
         console.error('Plugin registration error:', err);
         res.status(500).json({ error: { code: 'INTERNAL_SERVER_ERROR', message: 'Failed to register plugin.' } });
