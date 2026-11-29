@@ -9,6 +9,9 @@ import { LobsterChatPage } from './pages/LobsterChatPage';
 import { LobsterSkillPage } from './pages/LobsterSkillPage';
 import { SubscriptionPage } from './pages/SubscriptionPage';
 import { ConsentPage } from './pages/ConsentPage';
+import { PluginMarketPage } from './pages/PluginMarketPage';
+import { MyPluginsPage } from './pages/MyPluginsPage';
+import { PluginConsentPage } from './pages/PluginConsentPage';
 import { TabBar } from './components/TabBar';
 import './index.css';
 
@@ -97,6 +100,30 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <AppLayout><ConsentPage /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/plugins"
+        element={
+          <ProtectedRoute>
+            <AppLayout><PluginMarketPage /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/plugins/dev"
+        element={
+          <ProtectedRoute>
+            <AppLayout><MyPluginsPage /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/oauth/authorize"
+        element={
+          <ProtectedRoute>
+            <AppLayout><PluginConsentPage /></AppLayout>
           </ProtectedRoute>
         }
       />
