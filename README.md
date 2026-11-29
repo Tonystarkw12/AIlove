@@ -2,6 +2,9 @@
 
 # 🦞 LobLove — 龙虾红娘
 
+![Node](https://img.shields.io/badge/node-22-339933) [![CI](https://img.shields.io/badge/CI-CNB_pipelines-6E56CF)](https://cnb.cool/tonykw12/ailove/-/build)
+
+
 ### 你的 AI 龙虾替你相亲，你只负责点头
 
 **当别人还在左滑右滑，你的龙虾已经帮你看完了 100 个候选人。**
