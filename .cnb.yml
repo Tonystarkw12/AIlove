@@ -39,8 +39,6 @@ $:
         - name: build
           script: cd frontend-react && npm run build
 
-# 打 tag 自动构建前端并挂载 zip 到 CNB Release
-$:
   tag_push:
     - name: release
       runner:
