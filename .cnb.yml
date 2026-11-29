@@ -38,3 +38,54 @@ $:
           script: cd frontend-react && npm install --registry=https://mirrors.cloud.tencent.com/npm/
         - name: build
           script: cd frontend-react && npm run build
+
+# 打 tag 自动构建前端并挂载 zip 到 CNB Release
+$:
+  tag_push:
+    - name: release
+      runner:
+        cpus: 8
+      docker:
+        image: node:22
+      stages:
+        - name: install frontend deps
+          script: |
+            cd frontend-react && npm install --registry=https://mirrors.cloud.tencent.com/npm/
+        - name: build frontend
+          script: |
+            cd frontend-react && npm run build
+        - name: attach to release
+          script: |
+            mkdir -p dist
+            ZIPN=ailove-frontend-$(git tag --points-at HEAD | head -1) python3 -c "import os, shutil; shutil.make_archive('dist/' + os.environ['ZIPN'], 'zip', 'frontend-react/dist')"
+            python3 - <<'PYEOF'
+            import json, os, glob, subprocess, urllib.request
+            API = 'https://api.cnb.cool'
+            T = os.environ['CNB_TOKEN']
+            REPO = 'tonykw12/ailove'
+            tag = subprocess.run(['git', 'tag', '--points-at', 'HEAD'], capture_output=True, text=True).stdout.strip().splitlines()[0]
+            print('tag =', tag)
+            def req(url, method='GET', obj=None, raw=None, ctype=None):
+                h = {'Authorization': 'Bearer ' + T, 'Accept': 'application/vnd.cnb.api+json'}
+                if obj is not None:
+                    h['Content-Type'] = 'application/json'
+                if ctype:
+                    h['Content-Type'] = ctype
+                data = raw if raw is not None else (json.dumps(obj).encode() if obj is not None else None)
+                r = urllib.request.Request(url, data=data, method=method, headers=h)
+                with urllib.request.urlopen(r) as f:
+                    b = f.read()
+                return json.loads(b) if b else {}
+            try:
+                rel = req(API + '/' + REPO + '/-/releases/tags/' + tag)
+            except Exception:
+                rel = req(API + '/' + REPO + '/-/releases', 'POST', {'tag_name': tag, 'name': tag, 'make_latest': 'true'})
+            rid = rel['id']
+            for f in sorted(glob.glob('dist/*')):
+                name, size = os.path.basename(f), os.path.getsize(f)
+                up = req(API + '/' + REPO + '/-/releases/' + rid + '/asset-upload-url', 'POST', {'asset_name': name, 'size': size, 'overwrite': True})
+                req(up['upload_url'], 'PUT', raw=open(f, 'rb').read(), ctype='application/octet-stream')
+                req(up['verify_url'], 'POST')
+                print('attached', name)
+
+            PYEOF
