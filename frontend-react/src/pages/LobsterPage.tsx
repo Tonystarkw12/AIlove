@@ -192,6 +192,10 @@ export function LobsterPage() {
               <span className="text-[#B0E0E6]">💎 会员中心</span>
               <span className="text-[#87CEEB]">→</span>
             </a>
+            <a href="/plugins" className="flex items-center justify-between p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors">
+              <span className="text-[#B0E0E6]">🔗 插件广场</span>
+              <span className="text-[#87CEEB]">→</span>
+            </a>
           </div>
         </div>
       </div>

@@ -86,6 +86,13 @@ export function ProfilePage() {
               <span className="text-[#87CEEB]">💎 会员中心</span>
               <span className="text-white/40">→</span>
             </a>
+            <a
+              href="/plugins"
+              className="flex items-center justify-between p-3 bg-white/5 rounded-xl hover:bg-white/10 transition-colors"
+            >
+              <span className="text-[#87CEEB]">🧩 插件广场</span>
+              <span className="text-white/40">→</span>
+            </a>
           </div>
         </div>
 
