@@ -51,6 +51,10 @@ const subscriptionRoutes = require('./routes/subscriptions');
 const introductionRoutes = require('./routes/introductions');
 const openclawRoutes = require('./routes/openclaw');
 const wechatAuthRoutes = require('./routes/wechatAuth'); // 微信认证路由
+// Plugin System Routes
+const pluginRoutes = require('./routes/plugins');
+const oauthRoutes = require('./routes/oauth');
+const pluginApiRoutes = require('./routes/pluginApi');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/auth', wechatAuthRoutes); // 微信登录API
@@ -63,6 +67,11 @@ app.use('/api/consents', consentRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/introductions', introductionRoutes);
 app.use('/api/openclaw', openclawRoutes);
+
+// Plugin System API
+app.use('/api/plugins', pluginRoutes);
+app.use('/api/oauth', oauthRoutes);
+app.use('/api/plugin-api', pluginApiRoutes);
 
 // WebSocket Server Setup
 const { initializeWebSocketServer, sendMessageToUser } = require('./services/websocketService');

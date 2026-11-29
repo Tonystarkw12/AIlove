@@ -3,6 +3,7 @@ const router = express.Router();
 const pool = require('../db');
 const path = require('path');
 const fs = require('fs');
+const pluginProfileService = require('../services/pluginProfileService');
 
 const authenticate = (req, res, next) => {
     const token = req.headers.authorization?.replace('Bearer ', '');
@@ -203,6 +204,25 @@ router.post('/collect-preferences', authenticate, async (req, res) => {
     } catch (err) {
         console.error('Error collecting preferences:', err);
         res.status(500).json({ error: 'Failed to collect preferences' });
+    }
+});
+
+// GET /api/openclaw/plugin-insights - Plugin-contributed social-platform facts
+// for the lobster agent to reference in conversations and match evaluation.
+router.get('/plugin-insights', authenticate, async (req, res) => {
+    try {
+        const lobster = await pool.query(`SELECT lobster_id FROM lobsters WHERE owner_id = $1`, [req.userId]);
+        if (lobster.rows.length === 0) {
+            return res.status(404).json({ error: 'Lobster not found' });
+        }
+
+        const data = await pluginProfileService.getPluginData(req.userId);
+        const summary = await pluginProfileService.buildPluginSummary(req.userId);
+
+        res.json({ insights: data, summary });
+    } catch (err) {
+        console.error('Error fetching plugin insights:', err);
+        res.status(500).json({ error: 'Failed to fetch plugin insights' });
     }
 });
 

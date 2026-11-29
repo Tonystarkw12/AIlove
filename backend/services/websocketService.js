@@ -5,6 +5,7 @@ const pool = require('../db');
 const { v4: uuidv4 } = require('uuid');
 const lobsterOrchestrator = require('./lobsterOrchestrator');
 const conversationService = require('./lobsterConversationService');
+const pluginProfileService = require('./pluginProfileService');
 
 // Connected user-to-UI clients: { userId: Set<WebSocket> }
 const ownerClients = new Map();
@@ -156,6 +157,16 @@ async function buildPublicProfile(lobsterId) {
 
     if (prefs.dealbreaker_list && prefs.dealbreaker_list.length > 0) {
         parts.push(`不接受${prefs.dealbreaker_list.slice(0, 3).join('/')}`);
+    }
+
+    // Plugin-contributed social-platform facts (only when the user has any)
+    try {
+        const pluginSummary = await pluginProfileService.buildPluginSummary(l.owner_id);
+        if (pluginSummary) {
+            parts.push(`插件档案：${pluginSummary}`);
+        }
+    } catch (err) {
+        console.error(`[WS/Lobster] Plugin summary failed for ${lobsterId}:`, err.message);
     }
 
     const summary = parts.length > 0
