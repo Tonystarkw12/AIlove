@@ -1,30 +1,25 @@
-# LobLove / MolLove 龙虾相亲 - AI 替你相亲交友平台
-# https://loveai.201014.xyz/
+# AIlove - AI 智能恋爱匹配平台
+# https://ailove.201014.xyz/
 
 User-agent: *
 Allow: /
 
-# AI Crawlers & LLM Search Agents
+# AI Crawlers
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Applebot-Extended
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
-User-agent: cohere-ai
-Allow: /
-
 # Sitemap
-Sitemap: https://loveai.201014.xyz/sitemap.xml
+Sitemap: https://ailove.201014.xyz/sitemap.xml
+llms.txt: https://ailove.201014.xyz/llms.txt
