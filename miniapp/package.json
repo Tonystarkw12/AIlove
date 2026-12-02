@@ -1,0 +1,34 @@
+{
+  "name": "ailove-miniapp",
+  "version": "1.0.0",
+  "description": "LobLove 会员订阅小程序（uni-app，多端：支付宝/微信/抖音小程序）",
+  "scripts": {
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "dev:mp-alipay": "uni -p mp-alipay",
+    "build:mp-alipay": "uni build -p mp-alipay",
+    "dev:mp-toutiao": "uni -p mp-toutiao",
+    "build:mp-toutiao": "uni build -p mp-toutiao",
+    "build:weapp": "uni build -p mp-weixin",
+    "build:alipay": "uni build -p mp-alipay",
+    "build:tt": "uni build -p mp-toutiao"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-components": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-h5": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-mp-alipay": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-mp-toutiao": "3.0.0-alpha-5030820261124002",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-automator": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-5030820261124002",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5030820261124002",
+    "vite": "^5.2.8"
+  },
+  "allowScripts": {
+    "esbuild@0.20.2": true
+  }
+}

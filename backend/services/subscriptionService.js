@@ -1,4 +1,5 @@
 const pool = require('../db');
+const paymentService = require('./paymentService');
 
 /**
  * Subscription Service
@@ -213,29 +214,50 @@ class SubscriptionService {
     }
 
     /**
-     * Process payment webhook
+     * 处理支付宝已验签的异步通知，激活会员订阅。
+     * 幂等：订单已 SUCCESS 时不再重复激活；subscription_events 用 IF NOT EXISTS 防重复记录。
+     * @param {object} notify 验签通过后的支付宝通知字段
      */
-    async processWebhook(provider, payload) {
-        const { external_transaction_id, user_id, status } = payload;
+    async processWebhook(provider, notify) {
+        const { out_trade_no, trade_no, trade_status, total_amount } = notify;
 
-        if (status === 'success') {
-            const sub = await pool.query(`
-                SELECT subscription_id FROM subscriptions
-                WHERE user_id = $1 AND external_transaction_id = $2
-            `, [user_id, external_transaction_id]);
-
-            if (sub.rows.length > 0) {
-                await this.logEvent(sub.rows[0].subscription_id, 'payment_received', { provider, payload });
-            }
-        } else if (status === 'failed') {
-            const sub = await pool.query(`
-                SELECT subscription_id FROM subscriptions WHERE user_id = $1
-            `, [user_id]);
-
-            if (sub.rows.length > 0) {
-                await this.logEvent(sub.rows[0].subscription_id, 'payment_failed', { provider, payload });
-            }
+        // 仅 TRADE_SUCCESS / TRADE_FINISHED 才算支付成功
+        const success = trade_status === 'TRADE_SUCCESS' || trade_status === 'TRADE_FINISHED';
+        if (!success) {
+            await this.logEventByOutTradeNo(out_trade_no, 'payment_failed', { provider, trade_status });
+            return;
         }
+
+        // 幂等：订单已成功则跳过（避免重复通知导致重复激活）
+        const order = await paymentService.getOrderByOutTradeNo(out_trade_no);
+        if (!order) {
+            // 找不到订单，仅记日志，不激活
+            await this.logEventByOutTradeNo(out_trade_no, 'payment_unknown_order', { provider });
+            return;
+        }
+
+        const activated = await paymentService.markOrderPaid(out_trade_no, trade_no);
+        if (!activated) {
+            // 已被其他通知激活过，幂等返回
+            return;
+        }
+
+        // 激活会员：升级为对应套餐
+        await this.upgradeSubscription(order.user_id, order.plan_type, 'alipay', out_trade_no);
+        await this.logEventByOutTradeNo(out_trade_no, 'payment_received', { provider, trade_no, total_amount });
+    }
+
+    /**
+     * 按 out_trade_no 记录事件（订单表与 subscription_events 通过 subscription_id 关联；
+     * 若订单尚无 subscription_id 则落入 subscription_events 的兜底记录）。
+     * 此处简化为：订单存在则关联其用户订阅记录事件。
+     */
+    async logEventByOutTradeNo(outTradeNo, eventType, data = {}) {
+        const order = await paymentService.getOrderByOutTradeNo(outTradeNo);
+        if (!order) return;
+        const sub = await pool.query(`SELECT subscription_id FROM subscriptions WHERE user_id = $1`, [order.user_id]);
+        if (sub.rows.length === 0) return;
+        await this.logEvent(sub.rows[0].subscription_id, eventType, data);
     }
 }
 

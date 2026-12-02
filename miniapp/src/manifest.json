@@ -1,0 +1,33 @@
+{
+  "name": "ailove-miniapp",
+  "appid": "",
+  "description": "LobLove 会员订阅小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app"
+  },
+  "mp-alipay": {
+    "usingComponents": true,
+    "darkmode": true,
+    "appid": ""
+  },
+  "mp-weapp": {
+    "usingComponents": true,
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    }
+  },
+  "mp-tt": {
+    "usingComponents": true,
+    "appid": ""
+  },
+  "h5": {
+    "router": {
+      "mode": "history"
+    }
+  }
+}
