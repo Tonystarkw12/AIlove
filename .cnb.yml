@@ -39,6 +39,30 @@ $:
         - name: build
           script: cd frontend-react && npm run build
 
+    - name: miniapp
+      runner:
+        cpus: 8
+      docker:
+        image: node:22
+      stages:
+        # uni-app 小程序多端构建：微信/支付宝/抖音
+        - name: install
+          script: cd miniapp && npm install --registry=https://mirrors.cloud.tencent.com/npm/
+        - name: build weapp
+          script: cd miniapp && npm run build:weapp
+        - name: build alipay
+          script: cd miniapp && npm run build:alipay
+        - name: build tt
+          script: cd miniapp && npm run build:tt
+        - name: archive
+          script: |
+            mkdir -p dist-miniapp
+            cp -r miniapp/dist/build/mp-weixin dist-miniapp/weapp 2>/dev/null || true
+            cp -r miniapp/dist/build/mp-alipay dist-miniapp/alipay 2>/dev/null || true
+            cp -r miniapp/dist/build/mp-toutiao dist-miniapp/tt 2>/dev/null || true
+            echo "=== miniapp 三端产物 ==="
+            ls -R dist-miniapp 2>/dev/null | head -40
+
   tag_push:
     - name: release
       runner:

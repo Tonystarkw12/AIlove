@@ -23,11 +23,36 @@ export function SubscriptionPage() {
   const [upgrading, setUpgrading] = useState<string | null>(null);
 
   useEffect(() => {
+    // 支付宝支付完成后会同步跳回本页，先校验真实支付结果
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('out_trade_no') || params.get('outTradeNo')) {
+      checkPaymentResult();
+    }
     fetchData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const authHeaders = { headers: { Authorization: `Bearer ${token}` } };
+
+  // 支付成功后支付宝会同步跳回 return_url（携带 out_trade_no 等参数）。
+  // 前台同步跳转结果不可信，必须调用订单查询接口确认真实支付结果。
+  const checkPaymentResult = async () => {
+    const params = new URLSearchParams(window.location.search);
+    const outTradeNo = params.get('out_trade_no') || params.get('outTradeNo');
+    if (!outTradeNo) return;
+    try {
+      const res = await axios.get(`${API_BASE}/subscriptions/order/${outTradeNo}`, authHeaders);
+      if (res.data?.status === 'SUCCESS') {
+        alert('支付成功，会员已开通！');
+        window.history.replaceState({}, '', window.location.pathname);
+        fetchData();
+      } else {
+        alert('支付处理中，请稍后在本页查看结果');
+      }
+    } catch (err) {
+      console.error('Payment result check failed:', err);
+    }
+  };
 
   const fetchData = async () => {
     try {
@@ -47,21 +72,19 @@ export function SubscriptionPage() {
   const upgrade = async (planType: string) => {
     setUpgrading(planType);
     try {
-      // For now, simulate upgrade (real integration would go to payment page)
-      const res = await axios.post(`${API_BASE}/subscriptions/upgrade`, {
-        planType,
-        paymentMethod: 'wechat_pay',
-        externalTransactionId: `manual_${Date.now()}`
-      }, authHeaders);
-
-      if (res.data.subscriptionId) {
-        alert('升级成功！');
-        fetchData();
+      // 后端创建支付宝订单，返回收银台跳转 URL（PC/WAP 自适应）
+      const res = await axios.post(`${API_BASE}/subscriptions/upgrade`, { planType }, authHeaders);
+      const { redirectUrl } = res.data;
+      if (redirectUrl) {
+        // 跳转支付宝收银台，支付完成后由 return_url 同步跳回本页
+        window.location.href = redirectUrl;
+      } else {
+        alert('升级失败，请稍后重试');
+        setUpgrading(null);
       }
     } catch (err: unknown) {
       console.error('Upgrade failed:', err);
       alert('升级失败，请稍后重试');
-    } finally {
       setUpgrading(null);
     }
   };

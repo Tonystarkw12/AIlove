@@ -17,7 +17,11 @@ initializeRedisClient().catch(err => console.error('Redis初始化失败:', err)
 // Middleware
 app.use(cors());
 app.use(express.json()); // For parsing application/json
-app.use(express.urlencoded({ extended: true })); // For parsing application/x-www-form-urlencoded
+// urlencoded 解析前捕获原始 body，供支付宝异步通知验签使用（验签必须用原始串）
+app.use(express.urlencoded({
+    extended: true,
+    verify: (req, res, buf) => { req.rawBody = buf.toString('utf8'); },
+}));
 
 // API日志中间件（记录所有API请求和响应）
 app.use('/api', apiLogger);
