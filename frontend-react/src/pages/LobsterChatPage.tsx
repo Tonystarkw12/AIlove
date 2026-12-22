@@ -151,7 +151,7 @@ export function LobsterChatPage() {
             </a>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-3 md:grid md:grid-cols-2 md:gap-3 md:space-y-0">
             {chats.map(chat => (
               <ChatListCard key={chat.chat_id} chat={chat} onOpen={openChat} />
             ))}

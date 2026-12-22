@@ -137,7 +137,7 @@ export function SubscriptionPage() {
 
         {/* Plans */}
         <h2 className="text-xl font-bold text-white mb-4">选择会员计划</h2>
-        <div className="space-y-4">
+        <div className="space-y-4 md:grid md:grid-cols-3 md:gap-4 md:space-y-0 md:items-stretch">
           {plans.filter(p => p.type !== 'free_trial').map(plan => (
             <PlanCard
               key={plan.type}

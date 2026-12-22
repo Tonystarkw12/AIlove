@@ -111,7 +111,7 @@ export function PluginMarketPage() {
         </div>
 
         {tab === 'market' ? (
-          <div className="space-y-4">
+          <div className="space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
             {plugins.length === 0 ? (
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center">
                 <div className="text-4xl mb-3">🧩</div>
@@ -127,7 +127,7 @@ export function PluginMarketPage() {
             )}
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
             {installations.length === 0 ? (
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center">
                 <div className="text-4xl mb-3">🔗</div>

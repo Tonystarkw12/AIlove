@@ -56,8 +56,9 @@ export function ProfilePage() {
           </p>
         </div>
 
+        <div className="md:grid md:grid-cols-2 md:gap-5 md:items-start">
         {/* Account Info */}
-        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 mb-4 border border-white/10">
+        <div className="ocean-glass-card rounded-2xl p-5 mb-4 md:mb-0">
           <h2 className="text-lg font-bold text-white mb-4">账号信息</h2>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
@@ -76,7 +77,7 @@ export function ProfilePage() {
         </div>
 
         {/* Quick Links */}
-        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 mb-4 border border-white/10">
+        <div className="ocean-glass-card rounded-2xl p-5 mb-4 md:mb-0">
           <h2 className="text-lg font-bold text-white mb-4">快捷入口</h2>
           <div className="space-y-3">
             <a
@@ -94,6 +95,8 @@ export function ProfilePage() {
               <span className="text-white/40">→</span>
             </a>
           </div>
+        </div>
+
         </div>
 
         {/* Logout */}

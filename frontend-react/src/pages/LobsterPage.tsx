@@ -118,7 +118,7 @@ export function LobsterPage() {
 
   return (
     <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33] p-4 pb-20">
-      <div className="max-w-md md:max-w-3xl mx-auto pt-4">
+      <div className="max-w-md md:max-w-3xl mx-auto pt-4 md:grid md:grid-cols-2 md:gap-4 md:items-start">
         {/* Error/Notice */}
         {error && (
           <div className="bg-red-500/20 border border-red-500/50 text-red-300 p-3 rounded-xl mb-4 text-sm text-center">
@@ -132,7 +132,7 @@ export function LobsterPage() {
         )}
 
         {/* Header */}
-        <div className="text-center mb-6">
+        <div className="text-center mb-6 md:col-span-2">
           <div className={`w-20 h-20 mx-auto rounded-full bg-linear-to-br ${getLobsterAvatarGradient(lobster?.conversation_style)} flex items-center justify-center text-4xl shadow-lg mb-3`}>
             🦞
           </div>
@@ -143,6 +143,7 @@ export function LobsterPage() {
         </div>
 
         {/* Subscription Status */}
+        <div className="md:col-span-2">
         {subscription && (
           <LobsterSubscriptionCard
             subscription={subscription}
@@ -150,9 +151,12 @@ export function LobsterPage() {
             daysRemaining={daysRemaining}
           />
         )}
+        </div>
 
         {/* Stats */}
+        <div className="md:col-span-2">
         {stats && <LobsterStatsCards stats={stats} lobster={lobster} />}
+        </div>
 
         {/* Controls */}
         <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 mb-4 border border-white/20">
@@ -172,9 +176,6 @@ export function LobsterPage() {
             </button>
           </div>
         </div>
-
-        {/* Lobster Token + Install link */}
-        {lobster?.lobster_token && <LobsterTokenPanel lobsterToken={lobster.lobster_token} />}
 
         {/* Quick Links */}
         <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/20">
@@ -198,6 +199,12 @@ export function LobsterPage() {
             </a>
           </div>
         </div>
+
+        {/* Lobster Token + Install link */}
+        <div className="md:col-span-2">
+        {lobster?.lobster_token && <LobsterTokenPanel lobsterToken={lobster.lobster_token} />}
+        </div>
+
       </div>
     </div>
   );
