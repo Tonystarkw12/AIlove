@@ -111,7 +111,7 @@ CREATE TRIGGER trigger_ensure_default_pokeball
 -- 6. 创建统计视图（可选）
 CREATE OR REPLACE VIEW user_pokeball_stats AS
 SELECT
-  u.id AS user_id,
+  u.user_id AS user_id,
   u.nickname,
   u.pokeball_count,
   u.matched_count,
@@ -119,9 +119,9 @@ SELECT
   SUM(CASE WHEN pt.transaction_type = 'recharge' THEN pt.amount ELSE 0 END) AS total_recharged,
   SUM(CASE WHEN pt.transaction_type = 'consume' THEN pt.amount ELSE 0 END) AS total_consumed
 FROM users u
-LEFT JOIN user_matches um ON (u.id = um.user_id)
-LEFT JOIN pokeball_transactions pt ON (u.id = pt.user_id)
-GROUP BY u.id, u.nickname, u.pokeball_count, u.matched_count;
+LEFT JOIN user_matches um ON (u.user_id = um.user_id)
+LEFT JOIN pokeball_transactions pt ON (u.user_id = pt.user_id)
+GROUP BY u.user_id, u.nickname, u.pokeball_count, u.matched_count;
 
 COMMENT ON VIEW user_pokeball_stats IS '用户精灵球统计视图';
 

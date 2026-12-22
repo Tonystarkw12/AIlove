@@ -80,7 +80,7 @@ router.post('/wechat-login', async (req, res) => {
       const jwt = require('jsonwebtoken');
       token = jwt.sign(
         { userId: user.user_id, email: user.email },
-        process.env.JWT_SECRET || 'YOUR_VERY_STRONG_JWT_SECRET_KEY',
+        process.env.JWT_SECRET,
         { expiresIn: '30d' }
       );
 
@@ -135,7 +135,7 @@ router.post('/wechat-login', async (req, res) => {
       const jwt = require('jsonwebtoken');
       token = jwt.sign(
         { userId: user.user_id, email: user.email },
-        process.env.JWT_SECRET || 'YOUR_VERY_STRONG_JWT_SECRET_KEY',
+        process.env.JWT_SECRET,
         { expiresIn: '30d' }
       );
     }

@@ -46,7 +46,7 @@ router.get('/me/profile', authenticateToken, async (req, res) => {
     try {
         const userId = req.user.userId;
         const result = await pool.query(
-            `SELECT user_id, nickname, email, gender, 
+            `SELECT user_id, nickname, email, gender, created_at,
                     TO_CHAR(birth_date, 'YYYY-MM-DD') as birth_date, 
                     height_cm, weight_kg, occupation, salary_range, 
                     orientation, bio, avatar_url, 

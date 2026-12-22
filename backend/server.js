@@ -9,6 +9,8 @@ const { initializeRedisClient } = require('./services/redisClient');
 
 const app = express();
 const server = http.createServer(app); // Create HTTP server for Express and WebSocket
+// 信任前端 nginx 一跳，使 req.ip 解析为真实客户端 IP（nginx 传递 CF-Connecting-IP 映射值）
+app.set('trust proxy', 1);
 const port = process.env.PORT || 3000;
 
 // Initialize Redis
@@ -59,6 +61,10 @@ const wechatAuthRoutes = require('./routes/wechatAuth'); // 微信认证路由
 const pluginRoutes = require('./routes/plugins');
 const oauthRoutes = require('./routes/oauth');
 const pluginApiRoutes = require('./routes/pluginApi');
+
+// 敏感接口独立限流（暴力破解防护）
+app.use('/api/auth/login', rateLimiter(20, 60000));
+app.use('/api/auth/register', rateLimiter(10, 60000));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/auth', wechatAuthRoutes); // 微信登录API
