@@ -1,4 +1,5 @@
 import { ParticleBackground } from './components/react-bits/ParticleBackground'
+import { LiquidGlassDefs } from './components/LiquidGlass'
 import { Navbar } from './components/sections/Navbar'
 import { Hero } from './components/sections/Hero'
 import { VideoSection } from './components/sections/VideoSection'
@@ -13,6 +14,9 @@ import { Footer } from './components/sections/Footer'
 function App() {
   return (
     <div className="min-h-screen bg-[#060b14] text-slate-100 selection:bg-[#ff3366] selection:text-white relative">
+      {/* Liquid glass lens filter defs */}
+      <LiquidGlassDefs />
+
       {/* Dynamic React Bits Canvas Background */}
       <ParticleBackground />
 

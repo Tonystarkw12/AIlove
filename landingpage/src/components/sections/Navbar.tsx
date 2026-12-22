@@ -21,7 +21,7 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 max-w-6xl">
         <nav
-          className={`mx-auto flex items-center justify-between px-5 py-2.5 rounded-full border transition-all duration-300 ${
+          className={`liquid-glass liquid-refract mx-auto flex items-center justify-between px-5 py-2.5 rounded-full border transition-all duration-300 ${
             scrolled
               ? 'bg-[#0a1324]/80 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
               : 'bg-[#0a1324]/40 backdrop-blur-md border-white/5'

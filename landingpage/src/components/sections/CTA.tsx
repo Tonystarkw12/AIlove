@@ -1,5 +1,6 @@
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { BorderBeam } from '../react-bits/BorderBeam'
+import { tiltHandler, resetTilt } from '../LiquidGlass'
 
 export function CTA() {
   return (
@@ -8,7 +9,11 @@ export function CTA() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-r from-[#ff3366]/20 via-[#00f0ff]/20 to-pink-500/10 blur-[130px] pointer-events-none -z-10" />
 
       <div className="container mx-auto px-4 max-w-5xl">
-        <div className="relative rounded-3xl p-8 sm:p-14 bg-gradient-to-b from-[#0e1d38] to-[#070e1c] border border-white/15 backdrop-blur-2xl text-center shadow-2xl overflow-hidden">
+        <div
+          onPointerMove={tiltHandler}
+          onPointerLeave={resetTilt}
+          className="liquid-glass liquid-refract liquid-tilt relative rounded-3xl p-8 sm:p-14 bg-gradient-to-b from-[#0e1d38]/90 to-[#070e1c]/90 border border-white/15 text-center shadow-2xl overflow-hidden"
+        >
           <BorderBeam size={180} duration={6} colorFrom="#ff3366" colorTo="#00f0ff" />
 
           {/* Floating Lobster */}

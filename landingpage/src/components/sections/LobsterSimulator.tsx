@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Sparkles, RefreshCw, Heart, Shield, CheckCircle2, Flame } from 'lucide-react'
+import { tiltHandler, resetTilt } from '../LiquidGlass'
 import confetti from 'canvas-confetti'
 import { BorderBeam } from '../react-bits/BorderBeam'
 
@@ -241,7 +242,11 @@ export function LobsterSimulator() {
         </div>
 
         {/* Live Simulator Window */}
-        <div className="relative rounded-3xl p-6 sm:p-8 bg-[#0a1426]/90 border border-white/10 backdrop-blur-2xl shadow-2xl overflow-hidden">
+        <div
+          onPointerMove={tiltHandler}
+          onPointerLeave={resetTilt}
+          className="liquid-glass liquid-refract liquid-tilt relative rounded-3xl p-6 sm:p-8 bg-[#0a1426]/85 border border-white/10 shadow-2xl overflow-hidden"
+        >
           <BorderBeam size={160} duration={8} colorFrom="#00f0ff" colorTo="#ff3366" />
 
           {/* Top Bar of the Simulator */}
