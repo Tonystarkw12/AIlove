@@ -35,7 +35,7 @@ export function TabBar() {
               {({ isActive }) => (
                 <>
                   <div
-                    className={`p-1 rounded-xl transition-all duration-200 ${
+                    className={`p-1 rounded-xl transition-all duration-200 active:scale-90 ${
                       isActive
                         ? 'bg-[#ff4d6d]/15 scale-110 shadow-[0_0_15px_rgba(255,77,109,0.35)]'
                         : 'group-hover:scale-105'

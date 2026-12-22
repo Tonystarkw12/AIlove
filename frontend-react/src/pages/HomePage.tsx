@@ -122,7 +122,7 @@ export function HomePage() {
           {state === 'no_lobster' ? (
             <a
               href="/lobster"
-              className="block p-5 rounded-2xl bg-gradient-to-r from-[#ff4d6d]/20 via-[#ff758f]/10 to-transparent border border-[#ff4d6d]/40 backdrop-blur-md hover:border-[#ff4d6d] hover:shadow-[0_0_25px_rgba(255,77,109,0.25)] transition-all group"
+              className="block p-5 rounded-2xl bg-gradient-to-r from-[#ff4d6d]/20 via-[#ff758f]/10 to-transparent border border-[#ff4d6d]/40 backdrop-blur-md hover:border-[#ff4d6d] hover:shadow-[0_0_25px_rgba(255,77,109,0.25)] transition-all group active:scale-[0.985] active:duration-75"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-xl bg-[#ff4d6d] text-white flex items-center justify-center font-black text-sm shrink-0 shadow-lg shadow-[#ff4d6d]/30">
@@ -159,7 +159,7 @@ export function HomePage() {
           {state === 'no_skill' ? (
             <a
               href="/lobster/skill"
-              className="block p-5 rounded-2xl bg-gradient-to-r from-cyan-500/20 via-sky-500/10 to-transparent border border-cyan-500/40 backdrop-blur-md hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(0,240,255,0.2)] transition-all group"
+              className="block p-5 rounded-2xl bg-gradient-to-r from-cyan-500/20 via-sky-500/10 to-transparent border border-cyan-500/40 backdrop-blur-md hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(0,240,255,0.2)] transition-all group active:scale-[0.985] active:duration-75"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-xl bg-cyan-500 text-slate-900 flex items-center justify-center font-black text-sm shrink-0 shadow-lg shadow-cyan-500/30">
@@ -198,7 +198,7 @@ export function HomePage() {
           {state === 'ready' ? (
             <a
               href="/lobster/chat"
-              className="block p-5 rounded-2xl bg-gradient-to-r from-purple-500/20 via-pink-500/10 to-transparent border border-purple-500/40 backdrop-blur-md hover:border-purple-400 hover:shadow-[0_0_25px_rgba(168,85,247,0.2)] transition-all group"
+              className="block p-5 rounded-2xl bg-gradient-to-r from-purple-500/20 via-pink-500/10 to-transparent border border-purple-500/40 backdrop-blur-md hover:border-purple-400 hover:shadow-[0_0_25px_rgba(168,85,247,0.2)] transition-all group active:scale-[0.985] active:duration-75"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-xl bg-purple-500 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-lg shadow-purple-500/30">
