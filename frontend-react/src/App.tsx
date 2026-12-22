@@ -13,6 +13,7 @@ import { PluginMarketPage } from './pages/PluginMarketPage';
 import { MyPluginsPage } from './pages/MyPluginsPage';
 import { PluginConsentPage } from './pages/PluginConsentPage';
 import { TabBar } from './components/TabBar';
+import { Sidebar } from './components/Sidebar';
 import './index.css';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -36,7 +37,10 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33]">
-      {children}
+      <Sidebar />
+      <div className="md:pl-[76px]">
+        {children}
+      </div>
       <TabBar />
     </div>
   );

@@ -108,7 +108,7 @@ export function LobsterChatPage() {
     const isActive = selectedChat.session_status === 'active' || chatStatus === 'active';
     return (
       <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33] p-4 pb-20">
-        <div className="max-w-md mx-auto pt-4">
+        <div className="max-w-md md:max-w-3xl mx-auto pt-4">
           <button
             onClick={() => { setSelectedChat(null); setChatStatus(''); }}
             className="text-[#87CEEB] mb-4 flex items-center"
@@ -132,7 +132,7 @@ export function LobsterChatPage() {
 
   return (
     <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33] p-4 pb-20">
-      <div className="max-w-md mx-auto pt-4">
+      <div className="max-w-md md:max-w-3xl mx-auto pt-4">
         <div className="text-center mb-6">
           <div className="text-5xl mb-2">💬</div>
           <h1 className="text-2xl font-bold text-white">龙虾对话</h1>

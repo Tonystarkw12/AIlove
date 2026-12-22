@@ -76,7 +76,7 @@ export function PluginConsentPage() {
   if (error || !plugin) {
     return (
       <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33] p-4">
-        <div className="max-w-md mx-auto pt-16 text-center">
+        <div className="max-w-md md:max-w-2xl mx-auto pt-16 text-center">
           <div className="text-5xl mb-4">🚫</div>
           <h1 className="text-xl font-bold text-white mb-2">{error || '插件不存在'}</h1>
           <p className="text-[#87CEEB] text-sm">请确认授权链接来自可信来源，或联系插件开发者。</p>
@@ -87,7 +87,7 @@ export function PluginConsentPage() {
 
   return (
     <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33] p-4">
-      <div className="max-w-md mx-auto pt-8">
+      <div className="max-w-md md:max-w-2xl mx-auto pt-8">
         <div className="text-center mb-6">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-white/10 flex items-center justify-center text-3xl overflow-hidden mb-3">
             {plugin.icon_url

@@ -42,7 +42,7 @@ export function ProfilePage() {
 
   return (
     <div className="min-h-dvh p-4 pb-24">
-      <div className="max-w-md mx-auto pt-4">
+      <div className="max-w-md md:max-w-3xl mx-auto pt-4">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="w-24 h-24 mx-auto rounded-full bg-linear-to-br from-[#ff6b6b] to-[#ff8e53] flex items-center justify-center text-4xl text-white font-bold mb-4 shadow-lg">

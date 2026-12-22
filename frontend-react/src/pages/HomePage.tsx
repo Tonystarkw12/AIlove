@@ -66,7 +66,7 @@ export function HomePage() {
       {/* Background glow highlights */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-[#ff4d6d]/10 blur-[100px] rounded-full pointer-events-none" />
 
-      <div className="max-w-md mx-auto pt-4 relative z-10">
+      <div className="max-w-md md:max-w-3xl mx-auto pt-4 relative z-10">
         {/* Welcome header */}
         <div className="text-center mb-6">
           <div className="text-6xl mb-2 animate-float inline-block filter drop-shadow-[0_0_20px_rgba(255,77,109,0.4)]">
@@ -117,7 +117,7 @@ export function HomePage() {
         </div>
 
         {/* Onboarding Steps */}
-        <div className="space-y-3">
+        <div className="space-y-3 md:grid md:grid-cols-3 md:gap-4 md:space-y-0 md:items-stretch">
           {/* Step 1: Create lobster */}
           {state === 'no_lobster' ? (
             <a
@@ -233,7 +233,7 @@ export function HomePage() {
         </div>
 
         {/* Logout */}
-        <div className="mt-8">
+        <div className="mt-8 md:max-w-64 md:mx-auto">
           <button
             onClick={logout}
             className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white py-3 rounded-xl text-xs transition-colors border border-white/5"

@@ -118,7 +118,7 @@ export function LobsterPage() {
 
   return (
     <div className="min-h-dvh bg-linear-to-b from-[#1a3a5c] to-[#0d1f33] p-4 pb-20">
-      <div className="max-w-md mx-auto pt-4">
+      <div className="max-w-md md:max-w-3xl mx-auto pt-4">
         {/* Error/Notice */}
         {error && (
           <div className="bg-red-500/20 border border-red-500/50 text-red-300 p-3 rounded-xl mb-4 text-sm text-center">
