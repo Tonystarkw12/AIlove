@@ -31,7 +31,7 @@ export function Footer() {
               常见问题
             </a>
             <a
-              href="https://loveai.201014.xyz/consents"
+              href="https://ailove.201014.xyz/consents"
               className="hover:text-white transition-colors"
             >
               用户隐私协议

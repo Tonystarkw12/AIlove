@@ -35,7 +35,7 @@ export function CTA() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href="https://loveai.201014.xyz/register"
+              href="https://ailove.201014.xyz/register"
               className="cyber-btn-primary py-4 px-10 text-base sm:text-lg inline-flex items-center gap-3 w-full sm:w-auto justify-center"
             >
               <Sparkles className="w-5 h-5 text-yellow-300" />
@@ -43,7 +43,7 @@ export function CTA() {
               <ArrowRight className="w-5 h-5" />
             </a>
             <a
-              href="https://loveai.201014.xyz/login"
+              href="https://ailove.201014.xyz/login"
               className="cyber-btn-secondary py-4 px-8 text-base sm:text-lg w-full sm:w-auto text-center"
             >
               已有龙虾？直接登录

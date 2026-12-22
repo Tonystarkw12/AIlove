@@ -412,7 +412,7 @@ export function LobsterSimulator() {
               💡 你的专属龙虾会继承你的幽默感、偏好和底线，全天候替你寻找契合的人
             </div>
             <a
-              href="https://loveai.201014.xyz/register"
+              href="https://ailove.201014.xyz/register"
               className="cyber-btn-primary text-xs sm:text-sm px-6 py-2.5 inline-flex items-center gap-2 whitespace-nowrap"
             >
               <span>派出我的龙虾进场相亲</span>

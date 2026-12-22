@@ -42,7 +42,7 @@ export function InitOnboarding({ onInitialize }: InitOnboardingProps) {
           </p>
           <div className="bg-[#1a3a5c] rounded-xl p-4 mb-4 border border-[#FFD93D]/20">
             <p className="text-[#FFD93D] text-sm font-mono">
-              访问 loveai.201014.xyz/lobster/skill 页面获取页面内容安装到你的 skills 目录
+              访问 ailove.201014.xyz/lobster/skill 页面获取页面内容安装到你的 skills 目录
             </p>
           </div>
           <p className="text-[#87CEEB] text-sm mb-4">

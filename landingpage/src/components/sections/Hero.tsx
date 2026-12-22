@@ -82,7 +82,7 @@ export function Hero() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
           <div className="relative group">
             <a
-              href="https://loveai.201014.xyz/register"
+              href="https://ailove.201014.xyz/register"
               className="cyber-btn-primary py-4 px-9 text-base sm:text-lg inline-flex items-center gap-3"
             >
               <span className="text-xl">🦞</span>

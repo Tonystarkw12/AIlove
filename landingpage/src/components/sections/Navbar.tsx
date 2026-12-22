@@ -68,13 +68,13 @@ export function Navbar() {
           {/* Actions */}
           <div className="hidden sm:flex items-center gap-3">
             <a
-              href="https://loveai.201014.xyz/login"
+              href="https://ailove.201014.xyz/login"
               className="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 transition-colors"
             >
               登录
             </a>
             <a
-              href="https://loveai.201014.xyz/register"
+              href="https://ailove.201014.xyz/register"
               className="cyber-btn-primary text-xs sm:text-sm px-5 py-2.5 inline-flex items-center gap-1.5"
             >
               <Sparkles className="w-4 h-4 text-yellow-300 animate-spin" style={{ animationDuration: '6s' }} />
@@ -134,13 +134,13 @@ export function Navbar() {
             </a>
             <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
               <a
-                href="https://loveai.201014.xyz/register"
+                href="https://ailove.201014.xyz/register"
                 className="cyber-btn-primary py-3 text-center text-sm"
               >
                 免费领养专属龙虾
               </a>
               <a
-                href="https://loveai.201014.xyz/login"
+                href="https://ailove.201014.xyz/login"
                 className="text-sm text-slate-400 py-1"
               >
                 已有账号？去登录
