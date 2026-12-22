@@ -84,7 +84,7 @@ export function RegisterPage() {
             <div className="space-y-1.5">
               <label className="block text-slate-300 text-xs font-semibold">你的昵称</label>
               <div className="relative flex items-center">
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <User className="w-4 h-4 ocean-input-icon absolute left-3.5 pointer-events-none" />
                 <input
                   type="text"
                   name="nickname"
@@ -92,7 +92,7 @@ export function RegisterPage() {
                   onChange={handleChange}
                   placeholder="例如：阿杰 / Vivian"
                   maxLength={20}
-                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                  className="ocean-input pl-10 pr-4 py-3 rounded-xl text-white placeholder:text-slate-500 text-sm"
                 />
               </div>
             </div>
@@ -100,14 +100,14 @@ export function RegisterPage() {
             <div className="space-y-1.5">
               <label className="block text-slate-300 text-xs font-semibold">注册邮箱</label>
               <div className="relative flex items-center">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <Mail className="w-4 h-4 ocean-input-icon absolute left-3.5 pointer-events-none" />
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="your@email.com"
-                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                  className="ocean-input pl-10 pr-4 py-3 rounded-xl text-white placeholder:text-slate-500 text-sm"
                 />
               </div>
             </div>
@@ -115,7 +115,7 @@ export function RegisterPage() {
             <div className="space-y-1.5">
               <label className="block text-slate-300 text-xs font-semibold">设置密码</label>
               <div className="relative flex items-center">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <Lock className="w-4 h-4 ocean-input-icon absolute left-3.5 pointer-events-none" />
                 <input
                   type="password"
                   name="password"
@@ -123,7 +123,7 @@ export function RegisterPage() {
                   onChange={handleChange}
                   placeholder="至少 8 位数字与字母"
                   maxLength={32}
-                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                  className="ocean-input pl-10 pr-4 py-3 rounded-xl text-white placeholder:text-slate-500 text-sm"
                 />
               </div>
             </div>

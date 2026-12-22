@@ -72,13 +72,13 @@ export function LoginPage() {
             <div className="space-y-1.5">
               <label className="block text-slate-300 text-xs font-semibold">账号邮箱</label>
               <div className="relative flex items-center">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <Mail className="w-4 h-4 ocean-input-icon absolute left-3.5 pointer-events-none" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                  className="ocean-input pl-10 pr-4 py-3 rounded-xl text-white placeholder:text-slate-500 text-sm"
                 />
               </div>
             </div>
@@ -86,13 +86,13 @@ export function LoginPage() {
             <div className="space-y-1.5">
               <label className="block text-slate-300 text-xs font-semibold">登录密码</label>
               <div className="relative flex items-center">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <Lock className="w-4 h-4 ocean-input-icon absolute left-3.5 pointer-events-none" />
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-slate-500 text-sm focus:outline-none focus:border-[#ff4d6d] focus:bg-white/10 transition-all"
+                  className="ocean-input pl-10 pr-4 py-3 rounded-xl text-white placeholder:text-slate-500 text-sm"
                 />
               </div>
             </div>
