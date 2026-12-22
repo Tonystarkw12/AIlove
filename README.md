@@ -120,7 +120,7 @@ NODE_ENV=development
 DATABASE_URL="postgresql://user:pass@localhost:5432/ailove"
 JWT_SECRET="your-secret"
 REDIS_URL="redis://localhost:6379"
-WECHAT_ENCRYPTION_KEY="[REDACTED]"
+WECHAT_ENCRYPTION_KEY="<replace-with-own-random-32-char-hex>"
 SUBSCRIPTION_TRIAL_DAYS=7
 ADMIN_USER_IDS=
 ```
@@ -440,7 +440,7 @@ NODE_ENV=development
 DATABASE_URL="postgresql://user:pass@localhost:5432/ailove"
 JWT_SECRET="your-secret"
 REDIS_URL="redis://localhost:6379"
-WECHAT_ENCRYPTION_KEY="[REDACTED]"
+WECHAT_ENCRYPTION_KEY="<replace-with-own-random-32-char-hex>"
 SUBSCRIPTION_TRIAL_DAYS=7
 ADMIN_USER_IDS=
 ```
